@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "market_data": {
+      "command": "python",
+      "args": ["F:\\moe\\mcp\\mcp_servers\\market_data_server.py"]
+    },
+    "fishing_conditions": {
+      "command": "python",
+      "args": ["F:\\moe\\mcp\\mcp_servers\\fishing_conditions_server.py"]
+    }
+  }
+}

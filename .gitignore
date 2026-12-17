@@ -1,0 +1,24 @@
+# 上傳 GitHub 時不放的東西（2026-12-18）
+
+# 釣魚資料：一部分整理自 PTT 等他人文章，釣點來自 real_live，不能用 MIT 授權出去
+mcp/logic/fishing_conditions/data/knowledge/
+mcp/logic/fishing_conditions/data/spots.csv
+mcp/logic/fishing_conditions/data/knowledge_vectors.npz
+
+# 金鑰和私人資料
+不上git/
+.env
+
+# 很大、自己下載的東西
+models/*.gguf
+llama.cpp/
+downloads/
+
+# 執行時產生的紀錄（可能有對話內容）
+logs/
+
+# Python 暫存
+__pycache__/
+
+# 本機開發工具的設定
+.claude/
