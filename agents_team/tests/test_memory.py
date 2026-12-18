@@ -4,6 +4,7 @@
 """
 
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -70,6 +71,35 @@ class Changes(TempRoot):
         self.assertEqual(sum(len(v) for v in mem["topics"].values()), memory.MAX_CHANGES)
         topic = next(iter(mem["topics"]))
         self.assertLessEqual(len(topic), memory.MAX_TOPIC)
+
+    def test_delete_thread_moves_to_trash(self):
+        logs = Path(self.tmp.name) / "logs"
+        logs.mkdir()
+        (logs / "team-1.md").write_text("完整發言", encoding="utf-8")
+        (logs / "team-other.md").write_text("別條的", encoding="utf-8")
+        t = memory.new_thread("夜市擺攤要賣什麼？")
+        memory.add_exchange(t, "夜市擺攤要賣什麼？", "single", "先試賣", "team-1.md")
+        memory.add_exchange(t, "第二題", "single", "結論", "../../逃出去.md")   # 不能拿來指到 logs 外面
+        target = memory.delete_thread(t, logs)
+        self.assertFalse(memory.exists(t))
+        self.assertEqual(memory.list_threads(), [])
+        self.assertEqual(target, memory.THREADS.parent / "已刪除" / t)
+        self.assertTrue((target / "對話.jsonl").is_file())
+        self.assertTrue((target / "會議紀錄" / "team-1.md").is_file())
+        self.assertFalse((logs / "team-1.md").exists())
+        self.assertTrue((logs / "team-other.md").is_file())               # 別條對話線的不動
+        with self.assertRaises(FileNotFoundError):
+            memory.delete_thread(t, logs)
+        with self.assertRaises(ValueError):
+            memory.delete_thread("..\\別的", logs)
+
+    def test_delete_same_thread_twice_keeps_both(self):
+        t = memory.new_thread("第一次")
+        first = memory.delete_thread(t)
+        shutil.copytree(first, memory.THREADS / t)                        # 複製回來，已刪除裡還留著一份
+        second = memory.delete_thread(t)
+        self.assertNotEqual(first, second)
+        self.assertTrue(first.is_dir() and second.is_dir())
 
     def test_hand_edited_file_still_reads(self):
         t = memory.new_thread("q")

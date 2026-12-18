@@ -11,6 +11,9 @@ memory.py — 對話線記憶（2026-12-17）
     請求紀錄.jsonl     每次送給模型的完整內容和模型的回答（team.py 寫入）
     備份\             每次修改前的 記憶.md
 
+  F:\agent_memory\<Windows 使用者名稱>\已刪除\<編號>\
+    在控制頁刪掉的對話線搬到這裡（連同它的 logs\team-*.md），想救回來就搬回 對話線\。
+
 Clio 不直接寫檔，只交出「改動清單」（新增／修改／刪除），由這裡的程式照著改。
 改之前一定先備份，所以寫錯了可以從 備份\ 拿回來，也能從修改紀錄追到是哪一場會議改的。
 
@@ -99,6 +102,30 @@ def add_exchange(thread_id: str, question: str, mode: str, conclusion: str, meet
     meta = json.loads((folder / "資訊.json").read_text(encoding="utf-8"))
     meta["updated"] = _now()
     _write_json(folder / "資訊.json", meta)
+
+
+def delete_thread(thread_id: str, logs_dir: Path | None = None) -> Path:
+    """刪除一條對話線（2026-12-19）：不是真的刪掉，是整個資料夾搬到 已刪除\\<編號>\\，
+    刪錯了把資料夾搬回 對話線\\ 就回來了。有給 logs_dir 時，這條對話線的會議紀錄
+    （logs\\team-*.md，每個人的完整發言）也一起搬到 已刪除\\<編號>\\會議紀錄\\。回傳搬到哪裡。"""
+    folder = _dir(thread_id)
+    if not exists(thread_id):
+        raise FileNotFoundError("沒有這條對話線")
+    meetings = {h.get("meeting") for h in history(thread_id)} - {None, ""}
+    trash = THREADS.parent / "已刪除"
+    trash.mkdir(parents=True, exist_ok=True)
+    target, n = trash / thread_id, 1
+    while target.exists():                       # 同一條刪過又搬回來再刪：不要蓋掉上一次的
+        n += 1
+        target = trash / f"{thread_id}-刪除{n}"
+    shutil.move(str(folder), str(target))
+    if logs_dir:
+        for name in meetings:
+            log = Path(logs_dir) / Path(name).name   # 只取檔名，不讓紀錄裡的字串指到別的地方
+            if log.is_file():
+                (target / "會議紀錄").mkdir(exist_ok=True)
+                shutil.move(str(log), str(target / "會議紀錄" / log.name))
+    return target
 
 
 def request_log(thread_id: str) -> Path:

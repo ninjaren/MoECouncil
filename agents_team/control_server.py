@@ -12,7 +12,8 @@ control_server.py — 七人團隊的控制頁面
   時間到或按「停止」時，正在講的人講完，Luna 做結尾統合。
 - 每場討論和指令列版本一樣，存在 logs\\team-日期時間.md。
 - 對話線：每場討論都屬於一條對話線，記憶跟著對話線走（見 memory.py）。
-  左欄可以開新對話線，或切回以前的對話線接著問。
+  左欄可以開新對話線，或切回以前的對話線接著問；按對話線右邊的 × 可以刪除
+  （搬到 F:\\agent_memory\\<使用者>\\已刪除\\，還救得回來）。
 
 只用 Python 標準函式庫。
 """
@@ -106,8 +107,29 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"ok": True})
         elif self.path == "/api/run":
             self.run_discussion()
+        elif self.path == "/api/thread/delete":
+            self.delete_thread()
         else:
             self.reply(404, {"error": "沒有這個網址"})
+
+    def delete_thread(self):
+        """刪除對話線：搬到 已刪除\\（見 memory.delete_thread），不是永久刪除。
+        只收 application/json：別的網站用表單偷送過來時，瀏覽器會先問過我們，這裡不回答就送不進來。"""
+        if not self.headers.get("Content-Type", "").startswith("application/json"):
+            return self.reply(415, {"error": "格式不對"})
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        thread = body.get("id") or ""
+        if not memory.exists(thread):
+            return self.reply(404, {"error": "沒有這條對話線"})
+        if not busy.acquire(blocking=False):     # 討論中可能正在寫這條對話線，等結束再刪
+            return self.reply(409, {"error": "團隊正在討論中，等這一場結束再刪"})
+        try:
+            target = memory.delete_thread(thread, team.LOGS_DIR)
+            self.reply(200, {"ok": True, "moved_to": str(target)})
+        except OSError as e:
+            self.reply(500, {"error": f"刪除失敗：{e}"})
+        finally:
+            busy.release()
 
     def run_discussion(self):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")

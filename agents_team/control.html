@@ -64,7 +64,12 @@
   .thread { padding: 6px 10px; border-radius: 10px; cursor: pointer; line-height: 1.35; }
   .thread:hover { background: var(--hover); }
   .thread.on { background: var(--hover); box-shadow: inset 3px 0 0 var(--clio); }
-  .thread .t { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thread { position: relative; }
+  .thread .t { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 22px; }
+  .thread .del { position: absolute; top: 5px; right: 6px; width: 22px; height: 22px; padding: 0; border-radius: 6px;
+                 background: transparent; color: var(--muted); font-size: 15px; line-height: 22px; opacity: 0; }
+  .thread:hover .del, .thread .del:focus-visible { opacity: 1; }
+  .thread .del:hover { background: var(--vera); color: #fff; }
   .thread .d { font-size: 12px; color: var(--muted); }
   .thread .d.warn { color: var(--vera); margin: 0; }
   #memBox { margin-top: 8px; font-size: 13px; color: var(--muted); }
@@ -363,8 +368,22 @@ async function loadThreads() {
     <div class="thread ${t.id === threadId ? "on" : ""}" data-id="${t.id}" title="${esc(t.title)}">
       <div class="t">${esc(t.title)}</div>
       <div class="d ${t.warn ? "warn" : ""}">${when(t.updated)}・記憶 ${t.chars.toLocaleString()} 字${t.warn ? "・建議開新的" : ""}</div>
+      <button class="del" title="刪除這條對話線" aria-label="刪除對話線：${esc(t.title)}">×</button>
     </div>`).join("") : `<div class="hint">還沒有對話線，第一個問題會開一條新的。</div>`;
-  document.querySelectorAll(".thread").forEach(el => el.onclick = () => openThread(el.dataset.id));
+  document.querySelectorAll(".thread").forEach(el => {
+    el.onclick = () => openThread(el.dataset.id);
+    el.querySelector(".del").onclick = e => { e.stopPropagation(); deleteThread(el.dataset.id, el.title); };
+  });
+}
+
+// 刪除對話線：伺服器把它搬到 F:\agent_memory\<使用者>\已刪除\（連同 logs\team-*.md），還救得回來
+async function deleteThread(id, title) {
+  if (running) return;
+  if (!confirm(`刪除對話線「${title}」？\n\n這條對話線的問題、結論、記憶和會議紀錄都會從這裡拿掉。\n（檔案會搬到 F:\\agent_memory 的「已刪除」資料夾，需要時還能搬回來。）`)) return;
+  const res = await fetch("/api/thread/delete", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                  body: JSON.stringify({ id }) });
+  if (!res.ok) { alert((await res.json().catch(() => ({}))).error || "刪除失敗"); return; }
+  if (id === threadId) newThread(); else loadThreads();
 }
 
 function showMemory(t) {
