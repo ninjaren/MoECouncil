@@ -2,8 +2,9 @@
 # download-model.ps1 — 從 Hugging Face 下載 GGUF 模型檔
 #
 # 下載「目前模型 profile」的所有檔案（設定在 config.ps1 的 $ModelProfiles）：
-#   預設 qwen3.6：Qwen3.6-35B-A3B-UD-IQ4_XS.gguf（約 17.7GB）
-#   qwen4       ：Qwen4-35B-A3B-UD-IQ4_XS 兩個分檔（共約 32GB）
+#   預設 qwen4：Qwen4-35B-A3B-UD-IQ4_XS 兩個分檔（共約 32GB）
+#   qwen4-abl ：無審查版，兩個分檔（共約 32GB；第 2 個分檔和 qwen4 相同，見 config.ps1）
+#   qwen3.6   ：Qwen3.6-35B-A3B-UD-IQ4_XS.gguf（約 17.7GB，備用）
 #
 # 特色：
 #   - 下載前先檢查硬碟空間（所有分檔合計）
@@ -12,9 +13,9 @@
 #   - 下載完比對檔案大小；加 -VerifyHash 會再比對 SHA256（每 10GB 約需 1 分鐘）
 #
 # 用法：
-#   .\download-model.ps1                          # 下載預設模型
-#   $env:MOE_MODEL = 'qwen4'; .\download-model.ps1 # 下載 Qwen4
-#   .\download-model.ps1 -VerifyHash
+#   .\download-model.ps1                            # 下載預設模型（qwen4）
+#   $env:MOE_MODEL = 'qwen3.6'; .\download-model.ps1 # 下載備用的 Qwen3.6
+#   .\download-model.ps1 -VerifyHash                # 下載完再比對 SHA256
 # =============================================================================
 param(
     [switch]$VerifyHash   # 下載完是否計算 SHA256 驗證檔案完整性
