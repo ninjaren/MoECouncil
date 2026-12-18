@@ -116,10 +116,12 @@ Invoke-WebRequest https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/
 保留第一個視窗。在同一個資料夾開啟**第二個 PowerShell 視窗**，啟動團隊控制頁。
 
 ```powershell
-python agents_team\control_server.py
+.\scripts\start-control.ps1
 ```
 
-打開 [http://127.0.0.1:8090](http://127.0.0.1:8090)，等畫面顯示模型可用後，先保留預設成員，選「單次」，貼上這個問題並按 Enter。
+控制頁準備好後，瀏覽器會自動打開 [http://127.0.0.1:8090](http://127.0.0.1:8090)。控制頁已經開著時，它不會重複開，只會幫你打開網頁；模型視窗還沒開時，它會提醒你。這行做的事和 `python agents_team\control_server.py` 一樣，習慣舊指令也可以照用。
+
+等畫面顯示模型可用後，先保留預設成員，選「單次」，貼上這個問題並按 Enter。
 
 > 我們兩個人要在校慶賣手作書籤，只有一個下午可以準備。請給我兩種做法、最可能卡住的地方，以及今天就能試的一步。
 

@@ -21,10 +21,12 @@
 2. 再打開控制頁面：
 
    ```powershell
-   python agents_team\control_server.py
+   .\scripts\start-control.ps1
    ```
 
-3. 用瀏覽器開 http://127.0.0.1:8090 ，輸入問題，按 Enter。
+3. 瀏覽器會自動打開 http://127.0.0.1:8090 ，輸入問題，按 Enter。
+
+第 2 步和 `python agents_team\control_server.py` 一樣，只是多幫你檢查：控制頁已經開著就不重複開，只打開網頁；模型還沒開會提醒一聲。不想自動開瀏覽器就加 `-NoBrowser`。
 
 第 1 步會順便開向量模型伺服器，讓 Ada 查釣魚知識時能「懂意思」，約占 1.1 GB 記憶體。想省記憶體就用 `.\scripts\start-server.ps1 -NoEmbedding`，查釣魚知識會改用關鍵字比對，用詞不同時可能找不到。
 

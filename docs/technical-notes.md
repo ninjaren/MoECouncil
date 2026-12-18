@@ -30,7 +30,7 @@
 - **互相檢查**：共同守則 13 條。數字要有來源；轉述別人的話要照原意，不能自己加數字。
 - **兩種用法**：瀏覽器的控制頁面，或在指令列直接問。也有「任務模式」，讓她們一輪一輪修改方案。
 
-**怎麼開始**：先執行 `.\scripts\start-server.ps1`（會順便開向量模型），再執行 `python agents_team\control_server.py`，然後用瀏覽器開 http://127.0.0.1:8090 。細節見 `agents_team\README.md` 的「三分鐘上手」。
+**怎麼開始**：先執行 `.\scripts\start-server.ps1`（會順便開向量模型），再執行 `.\scripts\start-control.ps1`（等於 `python agents_team\control_server.py`，會自動打開 http://127.0.0.1:8090 ）。細節見 `agents_team\README.md` 的「三分鐘上手」。
 
 **已知問題**（都只發生過一兩次，先觀察，不急著改）
 - Nora 偶爾會寫出計算機裡沒有的數字。
@@ -147,6 +147,7 @@ F:\moe\
     download-llamacpp.ps1← 下載 llama.cpp（Windows CUDA 12.x 版）
     download-model.ps1   ← 下載模型檔（可續傳、可驗證 SHA256）
     start-server.ps1     ← 啟動伺服器（預設 router 模式，可切換模型）
+    start-control.ps1    ← 打開團隊控制頁（8090），已經開著就只打開瀏覽器
     start-embedding-server.ps1 ← 只開向量模型伺服器（平常不用：start-server.ps1 會一起開）
     tune-ncpumoe.ps1     ← 自動找最佳的 --n-cpu-moe 值
     tune-batch.ps1       ← 測試批次大小對讀取長提示詞速度的影響
