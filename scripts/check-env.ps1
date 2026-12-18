@@ -1,7 +1,7 @@
 ﻿# =============================================================================
 # check-env.ps1 — 檢查環境是否準備好（只讀取資訊，不會改動任何東西）
 #
-# 檢查項目：顯示卡、系統記憶體、硬碟空間、llama.cpp、模型檔、Ollama、連接埠
+# 檢查項目：顯示卡、系統記憶體、硬碟空間、llama.cpp、模型檔、Ollama、連接埠（8080／8081／8082／8090）、封鎖清單
 #
 # 用法：
 #   .\check-env.ps1
@@ -29,10 +29,19 @@ try {
 }
 
 # ---- 系統記憶體 -------------------------------------------------------------------
-# 模型約 17.7GB，其中約 11GB 會放在系統記憶體，再加上 context 與其他程式，建議至少 14GB 可用
+# 建議值依目前的模型而定（config.ps1 各模型 profile 的 MinFreeRamGB，qwen4 是 23GB）。
+# 這次啟動會一起開向量模型時（檔案在、8082 還沒有人開），再加上它的約 1.1GB。
+# 2026-12-19 改：原本寫死 14GB，是照 qwen3.6（17.7GB）時代估的，換成 qwen4 後偏低。
 $freeRam = Get-FreeRamGB
-$st = if ($freeRam -lt 14) { 'WARN' } else { 'OK' }
-Show-Check $st '系統記憶體' "可用 $freeRam GB（建議 >= 14GB，不夠請關瀏覽器等程式）"
+$needRam = $Config.MinFreeRamGB
+$ramNote = "$($Config.ModelName) 建議 >= $($Config.MinFreeRamGB) GB"
+$embedFile = Join-Path $Config.ModelsDir $Config.EmbeddingModel
+if ((Test-Path $embedFile) -and -not (Test-PortInUse -Port $Config.EmbeddingPort)) {
+    $needRam += $Config.EmbeddingRamGB
+    $ramNote += "，加上向量模型約 $($Config.EmbeddingRamGB) GB"
+}
+$st = if ($freeRam -lt $needRam) { 'WARN' } else { 'OK' }
+Show-Check $st '系統記憶體' "可用 $freeRam GB（$ramNote；不夠請關瀏覽器等程式，或啟動時加 -NoEmbedding）"
 
 # ---- 硬碟空間 --------------------------------------------------------------------
 $drive = (Get-Item $MoeRoot).PSDrive
@@ -81,6 +90,18 @@ foreach ($p in @($Config.Port, $Config.BackendPort)) {
     } else {
         Show-Check 'OK' '連接埠' "$p 可用"
     }
+}
+# 8082 是向量模型。已經開著不算問題：start-server.ps1 會沿用它（2026-12-19 加）
+if (Test-PortInUse -Port $Config.EmbeddingPort) {
+    Show-Check 'INFO' '連接埠' "$($Config.EmbeddingPort) 已經有程式在聽（多半是上次的向量模型，start-server.ps1 會沿用；若不是向量模型，查釣魚知識會失敗）"
+} else {
+    Show-Check 'OK' '連接埠' "$($Config.EmbeddingPort) 可用（向量模型）"
+}
+# 8090 是團隊控制頁（agents_team\control_server.py）（2026-12-19 加）
+if (Test-PortInUse -Port $Config.ControlPort) {
+    Show-Check 'WARN' '連接埠' "$($Config.ControlPort) 已被占用（控制頁可能已在執行，直接開 http://127.0.0.1:$($Config.ControlPort)）"
+} else {
+    Show-Check 'OK' '連接埠' "$($Config.ControlPort) 可用（團隊控制頁）"
 }
 
 # ---- 封鎖清單 ------------------------------------------------------------------

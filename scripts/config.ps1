@@ -19,6 +19,7 @@ $MoeRoot = Split-Path -Parent $PSScriptRoot
 #               llama.cpp 會自動在同一個資料夾找到其餘分檔。下載後一律放在 models\ 底下（不保留子資料夾）
 #   NCpuMoe   = 這個模型調校後的 --n-cpu-moe 值
 #   ModelArgs = 這個模型專用的額外參數
+#   MinFreeRamGB = 啟動前建議至少有多少 GB 可用的系統記憶體，check-env.ps1 用它判斷 OK 或 WARN
 # 2026-12-14 改成 qwen4：長文、工具呼叫、整體速度都比 qwen3.6 好；代價是系統記憶體多用約 2GB。
 # qwen3.6 保留當備用（例如同時要跑很吃記憶體的程式時）。
 $DefaultModel = 'qwen4'
@@ -29,6 +30,7 @@ $ModelProfiles = @{
         Files     = @('Qwen3.6-35B-A3B-UD-IQ4_XS.gguf')
         NCpuMoe   = 32      # 2026-12-13 調校：搭配批次 2048 時用 32（31 只剩約 1GB 餘裕）
         ModelArgs = @()
+        MinFreeRamGB = 21   # 比 qwen4 少用約 2GB（technical-notes.md「Qwen4 與 Qwen3.6 實測對照」）
     }
     # Qwen4-35B-A3B UD-IQ4_XS：兩個分檔共約 32GB
     #   00001（20.5GB）= 模型本體，放顯示卡和系統記憶體
@@ -52,6 +54,9 @@ $ModelProfiles = @{
         # 封鎖清單（簡體專用字、emoji 的 token 編號），由 ban\build_banlist.py 產生。
         # 有設定而且檔案存在時，start-server.ps1 會在前面加一層 ban\ban_proxy.py 轉送程式。
         BanList   = 'ban\banlist-qwen4.json'
+        # 2026-12-15 實測：前 34 層專家約 14.5GB 從模型檔映射進來，加上 8～9GB 私有記憶體，
+        # 用久了約占 20GB。建議啟動前有約 23GB 可用（technical-notes.md「記憶體注意事項」）
+        MinFreeRamGB = 23
     }
     # Qwen4-35B-A3B abliterated（移除拒答）UD-IQ4_XS，2026-12-14 加入，測試中，還不是預設
     #   SC117 從上面的 unsloth 版改出來：只改第 8–33 層 78 個張量，其餘和官方逐位元相同。
@@ -73,6 +78,7 @@ $ModelProfiles = @{
         ModelArgs = @('--load-mode', 'mmap', '--lazy-mode', 'on', '-ot', 'per_layer_token_embd=CPU',
                       '--chat-template-file', (Join-Path $MoeRoot 'templates\qwen4-zh-tw.jinja'))
         BanList   = 'ban\banlist-qwen4.json'
+        MinFreeRamGB = 23   # 張量大小和 qwen4 相同
     }
 }
 $ActiveModelName = if ($env:MOE_MODEL) { $env:MOE_MODEL } else { $DefaultModel }
@@ -93,6 +99,7 @@ $Config = @{
     ModelRepo    = $ActiveModel.Repo
     ModelFiles   = $ActiveModel.Files                        # 模型庫裡的路徑（可能有多個分檔）
     ModelFile    = Split-Path -Leaf $ActiveModel.Files[0]    # 主檔在 models\ 底下的檔名
+    MinFreeRamGB = $ActiveModel.MinFreeRamGB                 # 啟動前建議的可用系統記憶體（GB）
 
     # ---- llama.cpp 版本選擇 ---------------------------------------------------
     # 顯示卡驅動 560.94 最高支援 CUDA 12.6，所以只能選 CUDA 12.x 且 <= 12.6 的版本。
@@ -117,14 +124,14 @@ $Config = @{
     # -b / -ub = 讀取提示詞時一次處理的 token 數（預設 512）。2026-12-13 調校：2048 讓長提示詞讀取
     # 從每秒約 320 個 token 提高到約 690 個，生成速度只從 22.3 降到 21.5。
     # 想改回預設值：把下面的 '-b','2048','-ub','2048' 拿掉，並把 qwen3.6 的 NCpuMoe 改回 31。
-    # CommonArgs 是每個模型都加的；ExtraArgs 再接上目前模型 profile 專用的參數（ModelArgs）。
-    # router 模式會用 CommonArgs + 各模型自己的 ModelArgs，替每個模型分別組參數。
+    # CommonArgs 是每個模型都加的；lib.ps1 的 Get-ModelArgs 再接上各模型 profile 專用的參數（ModelArgs）。
+    # 單一模型模式和 router 模式都經過 Get-ModelArgs，所以兩邊的參數一定相同。
+    # （2026-12-19 拿掉原本的 ExtraArgs：改成 router 模式後就沒有程式讀它了。）
     # --cache-ram = 提示快取上限（MiB，預設 8192）。同時進行的對話超過 4 段時，被擠出處理位置的舊對話
     # 會暫存在系統記憶體，之後回到那段對話就不用重讀。2026-12-15 降到 2048：模型檔約 30GB，
     # 32GB 的 RAM 本來就很緊，快取漲到 8GB 會把模型擠出記憶體、改從 SSD 讀，讓所有回答都變慢。
     # 代價：回到已被擠出快取的舊對話時，要重讀一次（每秒約 600～750 個 token）。設 0 = 完全關閉。
     CommonArgs   = @('-b', '2048', '-ub', '2048', '--cache-ram', '2048')
-    ExtraArgs    = @('-b', '2048', '-ub', '2048', '--cache-ram', '2048') + $ActiveModel.ModelArgs
 
     # ---- router 模式（start-server.ps1 預設） ------------------------------------------
     # 一個 llama-server 管理 $ModelProfiles 裡所有已下載的模型，依請求的 "model" 欄位自動切換。
@@ -140,6 +147,11 @@ $Config = @{
     # 要改連接埠，也要一起改 mcp\logic\fishing_conditions\vectors.py 的 EMBED_URL。
     EmbeddingPort  = 8082
     EmbeddingModel = 'Qwen3-Embedding-0.6B-Q8_0.gguf'   # Qwen 官方，huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF
+    EmbeddingRamGB = 1.1                                 # 向量模型約占的系統記憶體，check-env.ps1 會加進建議值
+
+    # ---- 團隊控制頁 ------------------------------------------------------------
+    # 這裡只給 check-env.ps1 檢查連接埠用。真正的設定在 agents_team\control_server.py 的 PORT，要改兩邊一起改。
+    ControlPort    = 8090
 
     # ---- 安全餘裕 -------------------------------------------------------------
     # 調校時，顯示記憶體至少要保留這麼多 MiB 不用，塞到極限反而會不穩定

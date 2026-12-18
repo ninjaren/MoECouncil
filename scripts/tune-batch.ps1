@@ -13,7 +13,7 @@
 #   3. 成功後測：生成速度、顯示記憶體、以及數種長度提示詞的讀取速度
 #
 # 結果寫到 logs\batch-日期時間.csv。找到滿意的組合後，手動改 config.ps1：
-#   NCpuMoe 與 ExtraArgs（例如 @('-b','2048','-ub','2048')）
+#   NCpuMoe 與 CommonArgs（例如 @('-b','2048','-ub','2048')）
 #
 # 用法：
 #   .\tune-batch.ps1                          # 預設測 1024、2048
