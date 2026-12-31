@@ -11,6 +11,7 @@
 | `public\script.js` | 會議重播、點截圖放大、複製指令 |
 | `public\img\` | 截圖和角色頭像 |
 | `public\_headers` | 給 Cloudflare 看的設定：安全標頭、圖片快取一天 |
+| `..\wrangler.jsonc` | 在專案最外層。告訴 Cloudflare 專案名稱和網站資料夾 |
 
 ## 在自己電腦上先看
 
@@ -22,29 +23,25 @@ python -m http.server 8095 --bind 127.0.0.1 --directory website\public
 
 再打開 http://127.0.0.1:8095 。看完按 Ctrl+C 關掉。
 
-## 放上 Cloudflare Pages
+## 放上 Cloudflare
 
-兩種方法選一種。畫面上的按鈕名稱，Cloudflare 偶爾會改，意思差不多就對了。
+用的是 Cloudflare Workers 連 GitHub 的方式：推上 `main`，網站就自動更新。專案最外層的 `wrangler.jsonc` 會告訴 Cloudflare 網站放在 `website/public`。
 
-**方法一：直接上傳資料夾**（最快，不用連 GitHub）
+第一次設定：
 
-1. 登入 Cloudflare 後台，進「Workers & Pages」，建立一個 Pages 專案，選「上傳檔案」（Upload assets）。
-2. 專案名稱會變成網址，例如取名 `local-moe`，網址就是 `local-moe.pages.dev`（名稱被別人用掉時，後面會多幾個字）。
-3. 把 `website\public` 整個資料夾拖進去，按部署。
-
-以後改了內容，要再上傳一次。
-
-**方法二：連 GitHub**（以後推上 GitHub 就自動更新）
-
-1. 先把 `website\` 提交並推上 GitHub。
-2. 建立 Pages 專案時選「連接 Git」，挑 `MoECouncil` 這個專案。
-3. 建置設定這樣填：
+1. 登入 Cloudflare 後台，進「Workers 和 Pages」，建立專案，連接 GitHub 上的 `MoECouncil`。
+2. 專案名稱填 `moecouncil`。這個名稱要跟 `wrangler.jsonc` 裡的 `name` 一樣，不然會部署失敗。
+3. 其他設定這樣填：
 
    | 欄位 | 填什麼 |
    |---|---|
-   | Framework preset | None |
-   | Build command | 留空 |
-   | Build output directory | `website/public` |
+   | 組建命令 | 留空 |
+   | 部署命令 | `npx wrangler deploy` |
+   | 根目錄 | `/` |
+
+4. 部署完成後，專案頁面上會顯示網址，結尾是 `.workers.dev`。
+
+**部署失敗時先看這裡：** 2026-12-31 第一次部署就失敗，那時專案裡還沒有 `wrangler.jsonc`，Cloudflare 不知道網站放在哪個資料夾。所以這個檔案不要刪，也不要搬位置。
 
 ## 上架後記得做一件事
 

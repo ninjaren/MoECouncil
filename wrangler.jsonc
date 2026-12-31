@@ -1,0 +1,9 @@
+// 給 Cloudflare 看的設定：介紹網站放在 website/public，直接當靜態網頁發布。
+// name 要跟 Cloudflare 後台的專案名稱一樣，不然會部署失敗。
+{
+  "name": "moecouncil",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./website/public"
+  }
+}
