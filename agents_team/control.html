@@ -82,7 +82,7 @@
   main { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
   .chat { flex: 1; overflow-y: auto; padding: 28px clamp(18px, 3vw, 40px) 12px; }
   .composer { padding: 0 clamp(18px, 3vw, 40px) 18px; background: var(--bg); }
-  .now { font-size: 13px; color: var(--muted); min-height: 22px; }
+  #now { font-size: 13px; color: var(--muted); min-height: 22px; }
   .me { margin: 30px 0 14px auto; width: fit-content; max-width: 85%; background: var(--hover);
         border: 1px solid var(--line); border-radius: 14px 4px 14px 14px; padding: 10px 16px;
         white-space: pre-wrap; word-break: break-word; animation: rise .35s ease-out; }
@@ -106,12 +106,12 @@
   #go:disabled { opacity: .35; cursor: not-allowed; }
   #halt { background: var(--halt); color: var(--vera); display: none; }
   /* 單次／任務切換 */
-  .mode { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
-  .seg { display: inline-flex; background: var(--hover); border-radius: 10px; padding: 3px; }
-  .seg button { padding: 4px 14px; font-size: 13px; background: transparent; color: var(--muted); border-radius: 8px; }
+  .mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+  .seg { display: inline-flex; flex: none; background: var(--hover); border-radius: 10px; padding: 3px; }
+  .seg button { padding: 4px 14px; font-size: 13px; white-space: nowrap; background: transparent; color: var(--muted); border-radius: 8px; }
   .seg button.on { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
   .mode select { width: auto; padding: 3px 8px; font-size: 13px; }
-  .mode .rounds { display: none; align-items: center; gap: 6px; }
+  .mode .rounds { display: none; flex: none; align-items: center; gap: 6px; white-space: nowrap; }
   .task-mode .mode .rounds { display: inline-flex; }
   .round { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin: 26px 0 4px; }
   .round::before, .round::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -191,7 +191,7 @@
     <div class="chat result" id="result"></div>
     <div class="composer">
     <div class="track" id="track"></div>
-    <div class="now" id="now"></div>
+    <div id="now"></div>
     <div class="ask">
       <div class="mode">
         <div class="seg"><button data-mode="single" class="on">單次</button><button data-mode="task">任務</button></div>
@@ -499,7 +499,7 @@ async function start() {
           if (threadId !== ev.id) { threadId = ev.id; localStorage.setItem("thread", ev.id); loadThreads(); }
         } else if (ev.type === "stopped") { $("waiting")?.remove(); msg(""); note("已停止"); }
         else if (ev.type === "error") { $("waiting")?.remove(); msg(ev.text, true); }
-        else if (ev.type === "saved") note("紀錄已存：" + ev.path);
+        else if (ev.type === "saved") note("紀錄已存：logs\\" + ev.path.split(/[\\/]/).pop());   // 只寫檔名：完整路徑可能帶出 Windows 帳號名稱
       }
     }
   } catch (e) { $("waiting")?.remove(); msg(e.message, true); }
