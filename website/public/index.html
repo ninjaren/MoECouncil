@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCAL MoE｜在自己電腦上開會的 AI 顧問團</title>
+<meta name="description" content="八個 AI 角色共用一個本機語言模型，輪流出點子、查數字、挑問題，最後整理成你能動手試的一步。一張 8 GB 顯示卡就能跑，程式開源。">
+<meta name="theme-color" content="#c3b5ff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="LOCAL MoE｜在自己電腦上開會的 AI 顧問團">
+<meta property="og:description" content="八個 AI 角色共用一個本機模型，一張 8 GB 顯示卡就能跑。">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<nav class="nav" aria-label="主要導覽">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#5b4396" d="M19 3a13.500 13.500 0 1 0 10 19A11.500 11.500 0 0 1 19 3z"/><path fill="#fff" d="M25 5l1.300 3.700L30 10l-3.700 1.300L25 15l-1.300-3.700L20 10l3.700-1.300z"/></svg>
+      LOCAL MoE
+    </a>
+    <a class="link" href="#meeting">會議實錄</a>
+    <a class="link" href="#features">功能</a>
+    <a class="link" href="#people">成員</a>
+    <a class="link" href="#tools">工具</a>
+    <a class="link" href="#hardware">硬體</a>
+    <a class="link" href="#install">安裝</a>
+    <a class="btn" href="https://github.com/ninjaren/MoECouncil">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>在自己的電腦上，開一場 AI 會議</h1>
+      <p>你問一個問題，主持人 Luna 會找合適的顧問輪流發言。有人出點子，有人查數字，有人專門唱反調，最後整理成你能動手試的一步。八個角色共用一個本機模型，一張 8 GB 顯示卡就能跑。</p>
+      <div class="actions">
+        <a class="btn main" href="https://github.com/ninjaren/MoECouncil">到 GitHub 取得程式</a>
+        <a class="btn" href="#meeting">看一場完整會議</a>
+      </div>
+      <p class="need">免費、MIT 授權。需要 Windows、NVIDIA 顯示卡和 32 GB 記憶體。</p>
+    </div>
+    <div class="table">
+      <ul class="seats" aria-hidden="true">
+        <li><img src="img/sophia.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/emma.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/ada.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/luna.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/clio.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/nora.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/vera.webp" width="240" height="240" alt=""></li>
+        <li><img src="img/rhea.webp" width="240" height="240" alt=""></li>
+      </ul>
+      <a class="shot" href="img/hero.webp"><img src="img/hero.webp" width="2200" height="1375" fetchpriority="high" alt="控制頁的實際畫面：左欄是對話線與成員，中間是問題和 Luna 的結論，右欄是每位成員的發言"></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="section after-hero">
+  <div class="wrap">
+    <h2>一個畫面，看完整場會</h2>
+    <p class="lead">上面是控制頁的實際畫面，在瀏覽器裡操作，只有你這台電腦連得到。點任何一張截圖都能放大。</p>
+    <div class="columns">
+      <div><h3>左邊選人</h3><p>切換對話線、勾選 Luna 可以找誰、挑模型。</p></div>
+      <div><h3>中間看結論</h3><p>你的問題和 Luna 的彙整一路累積在這裡，輸入框固定在下面，隨時接著問。</p></div>
+      <div><h3>右邊看過程</h3><p>誰先發言、接到什麼任務、說了什麼、花了幾秒、查了哪些資料，全部攤開。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section night" id="meeting">
+  <div class="wrap">
+    <h2>看一場完整會議</h2>
+    <!--REPLAY-->
+    <p class="lead">這是示範問題在測試機上實際跑出來的紀錄，內容一字未改，連小瑕疵也留著。整場花了 2 分 42 秒。點一位成員，看她說了什麼。</p>
+    <p class="question">我們兩個人要在校慶賣手作書籤，只有一個下午可以準備。請給我兩種做法、最可能卡住的地方，以及今天就能試的一步。</p>
+    <div class="stage">
+      <ul class="order" role="tablist" aria-label="發言順序">
+        <li role="presentation"><button type="button" role="tab" id="tab0" aria-controls="say0" aria-selected="false"><img src="img/luna.webp" width="240" height="240" alt=""><span><b>Luna</b><span>分派工作</span> <span>15 秒</span></span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab1" aria-controls="say1" aria-selected="false"><img src="img/emma.webp" width="240" height="240" alt=""><span><b>Emma</b><span>創意總監</span> <span>22 秒</span></span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab2" aria-controls="say2" aria-selected="false"><img src="img/ada.webp" width="240" height="240" alt=""><span><b>Ada</b><span>營運長</span> <span>46 秒</span></span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab3" aria-controls="say3" aria-selected="false"><img src="img/rhea.webp" width="240" height="240" alt=""><span><b>Rhea</b><span>反方顧問</span> <span>49 秒</span></span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab4" aria-controls="say4" aria-selected="false"><img src="img/luna.webp" width="240" height="240" alt=""><span><b>Luna</b><span>彙整結論</span> <span>19 秒</span></span></button></li>
+        <li role="presentation"><button type="button" role="tab" id="tab5" aria-controls="say5" aria-selected="false"><img src="img/clio.webp" width="240" height="240" alt=""><span><b>Clio</b><span>記下重點</span> <span>12 秒</span></span></button></li>
+      </ul>
+      <div>
+        <article class="speech" role="tabpanel" id="say0" aria-labelledby="tab0"><h3>Luna</h3><p class="job">專案經理，分派工作</p><div class="said">這是「一個下午、兩個人、要做出能賣的東西」的實作型問題：需要先有做法選項（Emma），再把它拆成可落地的時程與物料（Ada），並由 Rhea 挑戰「手作書籤到底賣不賣得動」這個最可能不成立的前提。今天 12:38，下午時間極短，不需要資料查詢（Nora）也不需要財務風控（Vera），Sophia 的策略分析在此資訊量下幫助有限，故只找三人。
+
+1. Emma：先給兩種差異明顯的手作書籤做法（例如：現成材料加工 vs 半手工量產），各自寫出需要的材料、兩人分工、以及「今天 13:00 前就能先試做一個樣品」的版本，並註明哪些點子是取決於現場能不能買得到材料。
+2. Ada：把 Emma 的兩種做法各轉成今天下午的落地時程表（12:40 到傍晚收攤），列出兩人怎麼分工、需要事先準備或採購的材料清單、以及沒有工具時的手工替代方案；並提出現場收銀可以用的一次性做法（例如 QR code 或價格卡）。
+3. Rhea：針對「一個下午做手作書籤去校慶賣」提出最可能不成立的三個理由（成本、時間、買氣），說明每個理由背後的假設，以及什麼證據（例如樣品成本、過去校慶銷售經驗）會讓你收回。</div></article>
+        <article class="speech" role="tabpanel" id="say1" aria-labelledby="tab1"><h3>Emma</h3><p class="job">創意總監，查了 2 次資料</p><div class="said"><strong>天馬行空：「書籤代客下標所」</strong>
+攤位不賣現成書籤，賣「一句話」。客人寫下想送人的話（暗戀、感謝師長），我們現場用章蓋在牛皮紙書籤上，再滴蠟、穿繩，30 秒交件。畫面：排隊的不是買東西，是來寄信。借自髮廊「現場剪、現場看效果」——客人買的是參與感。
+
+<strong>其他點子：</strong>
+- 「半成品自助吧」（借自揚長式火鍋）：書籤本體壓膜、打洞、穿繩全部前置完成，現場只讓客人自己挑貼紙／灑金箔。兩人分工變成一人顧爐台、一人收錢，尖峰時間不會塞車。
+- 「放大十倍」：不做書籤，做「班級 Memorial 卡」，把畢業紀念冊的一頁縮成書籤，只接受預購。這是換客人——從逛攤位的改成想留回憶的。
+
+<strong>最可能卡住</strong>：壓膜機／滴蠟現場通風與用電（depends 學校有沒有插座、能不能開熱源）；以及透明膠膜、吊掛打孔器這種「看起來小、沒有就做不成」的材料。
+
+<strong>落地版（今天 13:00 前）</strong>：拿色紙剪 10 張、奇異筆寫一句話、打洞器穿繩。沒工具就用訂書機加一小段緞帶。半小時內你有 10 個樣品，先拍照貼群組試水溫，再決定要不要買材料。</div></article>
+        <article class="speech" role="tabpanel" id="say2" aria-labelledby="tab2"><h3>Ada</h3><p class="job">營運長，查了 2 次資料</p><div class="said"><strong>可行性：有條件可行</strong>（假設：今天下午材料到手、校慶在明天或之後；若校慶就是明天，時間很緊）
+
+<strong>做法 A｜現場蓋章寄信（Emma 主案）</strong>
+12:40–14:00 跑文具批發（光南／內科文具街）買色紙、牛皮紙片、橡皮章＋印台、緞帶、打孔器；14:00–16:30 剪 60 張（10×4cm）、刻 3–5 句章、預穿繩；16:30 後試賣。
+分工：A 顧章＋交件，B 收錢＋補料。
+
+<strong>做法 B｜半成品自助吧</strong>
+把壓膜、打洞全部前置（今晚或中午前做完），現場只剩挑貼紙。需確認學校有沒有插座；沒插座就別用滴蠟機，改蠟筆塗染或亮片膠。
+
+<strong>沒有工具的替代</strong>：打孔器→訂書機打兩洞加緞帶；封膜→透明膠帶整面黏平；滴蠟→蠟筆上色。
+
+<strong>收銀</strong>：定價卡寫「3 支 100」比單價好賣，另備零錢 500。要行動支付我再幫你把付款碼做成 QR code 圖片，跟我說一聲。
+
+<strong>卡點</strong>：熱源與用電（壓膜、滴蠟）；下午文具店 17:00–18:00 關門；校慶能不能開賣吃的喝的規格沒查到。
+
+<strong>今天就能試</strong>：現在拿色紙剪 10 張、寫一句話、穿繩，拍照貼群組試水溫。</div></article>
+        <article class="speech" role="tabpanel" id="say3" aria-labelledby="tab3"><h3>Rhea</h3><p class="job">反方顧問，查了 4 次資料</p><div class="said">- 最強的反對：這案子真正的限制不是「一個下午」，而是「現場 30 秒交件」——它把兩人變成產線，賣的卻是小時候零用錢等級的商品。
+
+- 反對理由：
+1. <strong>產能追不上買氣（強）</strong>：Emma 的「30 秒交件」是理想值。刻章、滴蠟、穿繩任何一道沒前置，尖峰就會排長隊；園遊會人潮是陣發的，隊一長人就走。松果設計（blog.pinecone.tw，2026-09）也說手作類要「提前一到兩週規劃」，臨時趕工品質會打折。
+2. <strong>前提沒查（中）</strong>：Ada 假設「校慶在明天或之後」。若校慶就是今天下午，A 案（跑文具街＋刻章）直接不成立，只剩 B 案的變體。
+3. <strong>買氣假設（中）</strong>：「3 支 100」預設客人願意為紙卡花 100。同場飲料、遊戲攤單價更低、決策更快；松果那篇也把「拍照打卡／遊戲」列為小資首選，手作是「想拉高單價」者才適合。
+
+- 什麼會讓我收回：今天下午實測「從領材料到交件」的秒數（含失敗重做）；以及過去校慶同類攤位的實際成交數。有數據就收。</div></article>
+        <article class="speech" role="tabpanel" id="say4" aria-labelledby="tab4"><h3>Luna</h3><p class="job">專案經理，彙整結論</p><div class="said">1. 問題：兩個人、一個下午，要在校慶賣手作書籤。需要兩種做法、最可能卡住的點，以及今天就能試的一步。
+
+2. 共識：
+- 今天先做，不要先買材料：拿色紙剪 10 張（約 10×4cm）、寫一句話、穿繩，半小時內有 10 個樣品，拍照貼群組試水溫。
+- 沒工具的替代：打孔器→訂書機打兩洞加緞帶；封膜→透明膠帶整面黏平；滴蠟→蠟筆塗染。
+- 分工：一人顧製作與交件，一人收錢補料。
+- 定價用組合價（例如 3 支 100），另備零錢。
+- 材料店約 17:00–18:00 關門，要跑就現在跑。
+
+3. 分歧：
+- Emma 主張賣「現場蓋一句話」，賣參與感和排隊畫面。
+- Ada 認為可行，但所有加工要前置完成，現場只留組裝。
+- Rhea 反駁：30 秒交件是理想值，園遊會人潮是陣發的，隊一長人就散；且「紙卡賣 100」的買氣還沒驗證。她要兩個數字才收回：實測一次完整交件秒數（含重做）、過去同類攤位實際成交數。
+
+4. 可以先做的一步：現在剪 10 張樣品，並計時一次「從領材料到交件」幾秒。這個秒數同時回答 Rhea 的產能質疑，也是你要不要加買材料的依據。
+
+5. 還缺：
+- 校慶是今天還是明天？若就是今天下午，做法 A 直接不成立。
+- 攤位有沒有插座、能不能開熱源？沒有就排除壓膜與滴蠟。
+
+6. 請你決定：
+- 走 A（現場蓋章寄信，重體驗）還是 B（半成品自助吧，重速度）。
+- 今天下午是否花錢跑文具批發，還是先用家里有的色紙做樣品試水溫。
+
+（提醒：以上時程與可行性依我的假設推算，實際以學校攤位規定為準。）</div></article>
+        <article class="speech" role="tabpanel" id="say5" aria-labelledby="tab5"><h3>Clio</h3><p class="job">紀錄助理，記下重點</p><div class="said">新增 [1]（校慶手作書籤攤）條件：使用者說兩人、只有一個下午可以準備，要在校慶賣手作書籤。（12/31）
+新增 [2]（校慶手作書籤攤）團隊建議：A 案現場蓋章寄信（重體驗）、B 案半成品自助吧（重速度），請使用者選。（12/31）
+新增 [3]（校慶手作書籤攤）團隊建議：先別買材料，現在剪 10 張色紙樣品、計時一次完整交件秒數，拍照貼群組試水溫。（12/31）
+新增 [4]（校慶手作書籤攤）待決：校慶是今天還是明天？攤位有沒有插座、能不能開熱源？沒有就排除壓膜與滴蠟。（12/31）
+新增 [5]（校慶手作書籤攤）待決：Rhea 質疑 30 秒交件產能與紙卡賣 100 的買氣，要實測秒數和同類攤位成交數才收回。（12/31）</div></article>
+        <div class="pager"><button type="button" id="prev">上一位</button><button type="button" id="next">下一位</button><p id="place" aria-live="polite"></p></div>
+      </div>
+    </div>
+    <!--/REPLAY-->
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>你可以怎麼用</h2>
+
+    <div class="feature">
+      <div>
+        <h3>點開就能核對數字</h3>
+        <p>成員查過資料，發言下面就會寫「用了幾次工具」。點開是工具回傳的原始內容：日期、來源、算式都在，你可以自己對一遍。</p>
+        <ul>
+          <li>股價會跟證交所的收盤價核對，加密貨幣和匯率跟 Yahoo 核對。</li>
+          <li>「要漲多少才回本」這類容易列錯的算式，由工具直接算好。</li>
+          <li>查了三次都沒資料，她會照實說沒查到。</li>
+        </ul>
+      </div>
+      <figure>
+        <a class="shot" href="img/tools.webp"><img src="img/tools.webp" width="949" height="790" loading="lazy" alt="Nora 的發言下方展開查詢紀錄，列出歷史價格、報價與計算機的原始結果"></a>
+        <figcaption>Nora 查 0050 過去一年的走勢。畫面中的行情是截圖當天的資料，只用來示範功能。</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip">
+      <figure>
+        <a class="shot" href="img/memory.webp"><img src="img/memory.webp" width="1600" height="884" loading="lazy" alt="左欄展開這條對話線的記憶，列出條件、決定與團隊建議"></a>
+        <figcaption>說了「我決定只賣現成款」之後，Clio 新增一條決定，也改掉過時的舊建議。</figcaption>
+      </figure>
+      <div>
+        <h3>下次接著聊，不用重講</h3>
+        <p>每題結束，Clio 會把重點寫進這條對話線的記憶。回到同一條線問「那如果只剩一個人呢？」，團隊記得你們有幾個人、決定賣什麼。</p>
+        <ul>
+          <li>你說「我決定」才記成決定，「如果選這個呢」只記成還在考慮。</li>
+          <li>股價、匯率、浪高這種過幾天就不準的數字，原則上不記，需要時重新查。</li>
+          <li>每次修改前先備份，改了哪一條都查得到。筆記是純文字檔，你可以直接改。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature mid">
+      <div>
+        <h3>單次聽意見，任務改到可行</h3>
+        <p>「單次」開一輪會就給結論。「任務」會一輪一輪修方案，每輪結束由 Luna 判斷：可行、再改，還是換方向。</p>
+        <ul>
+          <li>輪數可選 1 到 10 輪或不限，時間可選 10 到 60 分鐘。</li>
+          <li>可行、輪數用完、時間到，哪個先發生就停在哪裡。</li>
+          <li>中途按「停止」，等正在講的人講完，Luna 仍會整理出目前最好的版本。</li>
+        </ul>
+      </div>
+      <figure>
+        <a class="shot" href="img/task.webp"><img src="img/task.webp" width="916" height="1244" loading="lazy" alt="任務模式的結論：先做的一步、還缺的資訊、請你決定的事，最後是「判斷：可行」和理由"></a>
+        <figcaption>這場設定最多兩輪，Luna 第一輪就判斷可行，所以提早結束。</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip slim">
+      <figure>
+        <a class="shot" href="img/members.webp"><img src="img/members.webp" width="556" height="1109" loading="lazy" alt="成員清單，Sophia、Vera、Rhea 已取消勾選，其餘保持勾選"></a>
+        <figcaption>取消勾選的人會變淡，這一題就不會被找來。</figcaption>
+      </figure>
+      <div>
+        <h3>由你決定誰能進會議室</h3>
+        <p>勾選代表 Luna 可以邀請她，沒勾的一定不會出現。Luna 通常只挑兩三位跟問題有關的人，跟這題無關的就不出聲。</p>
+        <p>想改某個人的說話方式，打開她的設定檔改幾行字，下一場會就生效，不用碰程式。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>日夜模式，窄視窗也能看</h3>
+        <p>左欄上方一鍵切換日間和夜間，下次打開會記得你的選擇。視窗變窄時，三欄會自動疊成一欄，討論過程移到結論下面。</p>
+      </div>
+      <figure class="duo">
+        <a class="shot" href="img/dark.webp"><img src="img/dark.webp" width="1500" height="1570" loading="lazy" alt="夜間模式的控制頁"></a>
+        <a class="shot" href="img/mobile.webp"><img src="img/mobile.webp" width="780" height="1688" loading="lazy" alt="窄視窗下的單欄版面"></a>
+      </figure>
+    </div>
+
+    <div class="more">
+      <div><h3>每場會都留紀錄</h3><p>誰說了什麼、花了多久、查了哪些資料，存成一份看得懂的文字檔。</p></div>
+      <div><h3>刪錯了救得回來</h3><p>刪除對話線是搬到「已刪除」資料夾，搬回來就恢復。</p></div>
+      <div><h3>三個模型隨時換</h3><p>預設用 Qwen4，另有備用的 Qwen3.6 和無審查版。換模型後第一題會多等一會兒。</p></div>
+      <div><h3>指令列也能問</h3><p>不開網頁，直接在 PowerShell 輸入問題，一樣能接續對話線。</p></div>
+      <div><h3>壓低簡體字和表情符號</h3><p>在模型輸出時擋掉簡體專用字，回答以台灣繁體中文為主。</p></div>
+      <div><h3>只開在你的電腦上</h3><p>控制頁和模型都只接受本機連線，別台電腦連不進來。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section lilac" id="people">
+  <div class="wrap">
+    <h2>八位成員，各問一個不同的問題</h2>
+    <p class="lead">她們其實是同一個模型，拿到不同的角色說明，所以會從不同角度看同一件事。就像同一位演員拿到八份劇本。</p>
+    <ul class="people">
+      <li><img src="img/luna.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Luna <small>主持</small></h3><p>這題該找誰？誰先講？最後把意見收成一個結論。</p><p class="has">不用工具，每場都在</p></div></li>
+      <li><img src="img/clio.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Clio <small>紀錄</small></h3><p>這場會有什麼值得記到下次？她不參加討論，只在會後整理。</p><p class="has">不用工具，每題結束記重點</p></div></li>
+      <li><img src="img/emma.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Emma <small>創新</small></h3><p>還能怎麼玩？先天馬行空，再縮成今天就能試的小版本。</p><p class="has">搜尋、讀網頁、GitHub 趨勢</p></div></li>
+      <li><img src="img/ada.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Ada <small>實作</small></h3><p>做不做得到？要花多少錢和時間？第一步是什麼？</p><p class="has">搜尋、存檔、QR Code、剪貼簿、海況、日出日落、釣魚知識</p></div></li>
+      <li><img src="img/sophia.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Sophia <small>思考</small></h3><p>你真正想要的是什麼？有哪些沒說出口的假設？</p><p class="has">搜尋、讀網頁、讀新聞訂閱、爬網站</p></div></li>
+      <li><img src="img/nora.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Nora <small>驗證</small></h3><p>這個數字從哪裡來？哪些有資料，哪些只是猜的？</p><p class="has">股價、大盤、匯率、加密貨幣、計算機、搜尋</p></div></li>
+      <li><img src="img/vera.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Vera <small>把關</small></h3><p>最壞會怎樣？什麼條件下才放行？</p><p class="has">歷史價格、計算機</p></div></li>
+      <li><img src="img/rhea.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Rhea <small>反對</small></h3><p>這個方案為什麼可能行不通？什麼證據會讓她收回反對？</p><p class="has">搜尋、讀網頁</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="wrap">
+    <h2>她們會動手查資料</h2>
+    <p class="lead">資料來源都免費，不用申請金鑰。市場工具只能看，沒有下單功能。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="工具一覽">
+      <table class="stack">
+        <thead><tr><th scope="col">能做什麼</th><th scope="col">誰在用</th><th scope="col">資料來源與要注意的地方</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">股價、大盤、歷史走勢</th><td>Nora、Vera</td><td>Yahoo Finance 與台灣證交所。上市股票會互相核對，對不上時以證交所為準</td></tr>
+          <tr><th scope="row">加密貨幣、匯率</th><td>Nora</td><td>CoinGecko 與 open.er-api，再跟 Yahoo 核對，差 1% 以內才算一致</td></tr>
+          <tr><th scope="row">搜尋與讀網頁</th><td>Vera 以外的五位顧問</td><td>輪流使用幾個免費搜尋來源，有時會暫時連不上</td></tr>
+          <tr><th scope="row">爬網站、讀新聞訂閱</th><td>Sophia</td><td>一次最多 10 頁，遵守網站的 robots.txt</td></tr>
+          <tr><th scope="row">GitHub 趨勢</th><td>Emma</td><td>今天、本週、本月最熱門的開源專案</td></tr>
+          <tr><th scope="row">海況、日出日落</th><td>Ada</td><td>Open-Meteo 的預測，海邊實際浪況會因地形不同</td></tr>
+          <tr><th scope="row">釣魚知識</th><td>Ada</td><td>依意思搜尋。知識資料不在 GitHub 上，需要自己準備</td></tr>
+          <tr><th scope="row">存檔、QR Code、剪貼簿</th><td>Ada</td><td>檔案只能存在專用資料夾，你開口她才讀剪貼簿</td></tr>
+          <tr><th scope="row">計算機</th><td>Nora、Vera</td><td>算式會留在紀錄裡，可以自己驗算</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guard">
+      <div>
+        <h3>由程式擋下的事</h3>
+        <p style="margin-top:10px">這些限制寫在程式裡，不靠「拜託 AI 不要做」。</p>
+      </div>
+      <ul>
+        <li><b>不能刪你的檔案</b>只能在專用資料夾新增或改寫，也不能存成點了會執行的檔案。</li>
+        <li><b>不能連回你的電腦或家用網路</b>每一次網址轉向都會再檢查一次。</li>
+        <li><b>不會一直查下去</b>一個人最多查四輪，三次落空就要照實說。</li>
+        <li><b>網頁上的字不算命令</b>抓回來的內容會標明「只是資料」，提醒模型不要照做。</li>
+      </ul>
+    </div>
+    <p class="lead" style="margin-top:44px">模型在本機執行，但用到搜尋、行情這類工具時，搜尋字詞、網址或地點會送到外部網站。</p>
+  </div>
+</section>
+
+<section class="section lilac" id="hardware">
+  <div class="wrap">
+    <h2>32 GB 的模型，怎麼放進 8 GB 顯示卡</h2>
+    <p class="lead">模型用的是混合專家架構（Mixture of Experts，MoE）：總共約 350 億個參數，每次只動用約 30 億個。所以不必整份塞進顯示卡，可以分放在三個地方。</p>
+    <div class="shelves">
+      <div class="gpu"><h3>顯示卡</h3><strong>6,979 MiB</strong><p>像桌面，放最常用的部分，速度最快。</p></div>
+      <div class="ram"><h3>系統記憶體</h3><strong>前 34 層的專家</strong><p>像旁邊的書架，交給 CPU 運算。這台有 32 GB。</p></div>
+      <div class="ssd"><h3>NVMe SSD</h3><strong>約 11.5 GB 的查找表</strong><p>像書櫃，需要哪幾列才讀哪幾列。</p></div>
+    </div>
+    <div class="measure">
+      <div>
+        <h3>為什麼停在 34 層</h3>
+        <p style="margin-top:12px">交給 CPU 的層數越少，速度越快，顯示卡也越滿。32 層雖然快一點，但只剩約 400 MiB，開個瀏覽器就可能不夠。34 層留下約 1.2 GB 給其他程式。</p>
+        <p>一場討論要好幾位輪流講，通常要等 3 到 5 分鐘。</p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="三組設定的實測結果">
+        <table>
+          <thead><tr><th scope="col">交給 CPU 的層數</th><th scope="col" class="num">顯示記憶體</th><th scope="col" class="num">每秒 token</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">36 層</th><td class="num">6,145 MiB</td><td class="num">23.3</td></tr>
+            <tr class="pick"><th scope="row">34 層（採用）</th><td class="num">6,979 MiB</td><td class="num">26.9</td></tr>
+            <tr><th scope="row">32 層</th><td class="num">7,807 MiB</td><td class="num">28.1</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:12px">2026 年 12 月 13 日，在 RTX 2080 SUPER、i7-10700K、32 GB RAM 上測得。其他電腦的結果會不同。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="wrap">
+    <h2>先知道這些限制</h2>
+    <p class="lead">目前是第一版。看完結論，記得自己核對重要的數字。</p>
+    <dl class="limits">
+      <div><dt>大家都同意，也可能一起錯</dt><dd>八個角色共用同一個模型，讀到同一份有缺漏的資料，就可能得出同一個錯誤結論。</dd></div>
+      <div><dt>偶爾會多出沒根據的數字</dt><dd>曾經出現計算機紀錄裡找不到的金額。點開查詢紀錄對照，找不到的先當作未確認。</dd></div>
+      <div><dt>一次只能開一場會</dt><dd>電腦一次只夠一個人發言，所以成員排隊輪流講，任務模式會等更久。</dd></div>
+      <div><dt>記憶不會跨對話線</dt><dd>你住哪裡、每週有幾小時，開新的對話線就要再說一次。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section night" id="install">
+  <div class="wrap">
+    <h2>裝起來試試看</h2>
+    <p class="lead">啟動腳本是為 Windows 和 NVIDIA 顯示卡寫的。模型約 32 GB，請準備一顆有空間的 NVMe SSD。</p>
+    <ol class="steps">
+      <li>
+        <div><h3>下載程式</h3><p>先裝好 Python 3.11 以上和 Git，再打開 PowerShell。</p></div>
+        <div class="code"><pre>git clone https://github.com/ninjaren/MoECouncil.git
+cd MoECouncil</pre></div>
+      </li>
+      <li>
+        <div><h3>安裝套件、檢查環境</h3><p>第一次檢查看到 MISS 是正常的，代表還沒下載模型。</p></div>
+        <div class="code"><pre>python -m pip install numpy requests beautifulsoup4 lxml ddgs "qrcode[pil]" pyperclip certifi
+New-Item -ItemType Directory -Force -Path downloads,models,logs,llama.cpp
+.\scripts\check-env.ps1</pre></div>
+      </li>
+      <li>
+        <div><h3>下載 llama.cpp 和模型</h3><p>中斷了就重新執行同一行，會接著下載。</p></div>
+        <div class="code"><pre>.\scripts\download-llamacpp.ps1
+.\scripts\download-model.ps1 -VerifyHash</pre></div>
+      </li>
+      <li>
+        <div><h3>打開模型</h3><p>這個視窗要一直開著。它會先卸載 Ollama 正在用的模型，想保留就加上 <code>-KeepOllama</code>。</p></div>
+        <div class="code"><pre>.\scripts\start-server.ps1</pre></div>
+      </li>
+      <li>
+        <div><h3>打開控制頁</h3><p>另開一個 PowerShell 視窗執行，瀏覽器會自動打開，輸入問題按 Enter 就開始。</p></div>
+        <div class="code"><pre>.\scripts\start-control.ps1</pre></div>
+      </li>
+    </ol>
+    <p class="lead">對話記憶和工具資料夾預設放在 F 槽。沒有 F 槽的話，啟動前要改兩個檔案開頭的路徑，寫在<a href="https://github.com/ninjaren/MoECouncil#先看看電腦能不能跑">安裝說明</a>裡。</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <details><summary>我的問題會傳到網路上嗎？</summary><p>模型在你的電腦上跑，對話紀錄也存在本機。只有成員使用搜尋、行情、海況這類工具時，才會把搜尋字詞、網址或地點送到對應的網站。</p></details>
+      <details><summary>明明勾了六位，怎麼只有兩個人回答？</summary><p>勾選表示 Luna 可以邀請她。Luna 會看問題挑人，通常兩三位就夠，右欄看得到她怎麼分工。</p></details>
+      <details><summary>MoE 的「專家」就是這八位角色嗎？</summary><p>兩者沒有關係。專家是模型內部的運算模組，每產生一小段文字就會重新挑選。Luna、Rhea 這些角色則是寫給模型看的工作說明。</p></details>
+      <details><summary>顯示記憶體不夠怎麼辦？</summary><p>先關掉占用大量記憶體的程式。還是不夠，就把更多層交給 CPU，例如 <code>.\scripts\start-server.ps1 -NCpuMoe 36</code>，速度會慢一點。</p></details>
+      <details><summary>它會幫我買賣股票嗎？</summary><p>不會。市場工具全部只能查詢，沒有下單功能。查到的數字供你參考，買不買由你決定。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>LOCAL MoE</strong><br><a href="https://github.com/ninjaren/MoECouncil">GitHub 原始碼與完整說明</a></div>
+    <div>程式碼與說明文件採 MIT 授權。模型與 llama.cpp 需另外下載，各自依原本的授權。截圖中的人物照片由 AI 生成。市場資料僅供功能示範，不是投資建議。</div>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="放大截圖"><form method="dialog"><button>關閉</button></form><img src="data:," alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
