@@ -1,6 +1,6 @@
 # 介紹頁面
 
-這裡是 LOCAL MoE 的對外介紹頁，準備放上 Cloudflare。整頁只有 HTML、CSS、一支小小的 JavaScript 和圖片，不用安裝任何東西，也不用先編譯。
+這裡是 LOCAL MoE 的對外介紹頁，網址是 https://moecouncil.allenlin.workers.dev 。整頁只有 HTML、CSS、一支小小的 JavaScript 和圖片，不用安裝任何東西，也不用先編譯。
 
 **要上架的只有 `public\` 這個資料夾**，這份說明不會被放上網。
 
@@ -43,12 +43,12 @@ python -m http.server 8095 --bind 127.0.0.1 --directory website\public
 
 **部署失敗時先看這裡：** 2026-12-31 第一次部署就失敗，那時專案裡還沒有 `wrangler.jsonc`，Cloudflare 不知道網站放在哪個資料夾。所以這個檔案不要刪，也不要搬位置。
 
-## 上架後記得做一件事
+## 換網址時記得改一個地方
 
-分享到 LINE、Facebook 時的預覽圖，有些平台只認完整網址。拿到網址後，把 `index.html` 裡這一行的 `img/og.jpg` 換成完整網址：
+分享到 LINE、Facebook 時的預覽圖，有些平台只認完整網址，所以 `index.html` 裡這一行寫的是完整網址。以後換網址或改用自己的網域，這裡要跟著改：
 
 ```html
-<meta property="og:image" content="https://你的網址/img/og.jpg">
+<meta property="og:image" content="https://moecouncil.allenlin.workers.dev/img/og.jpg">
 ```
 
 ## 截圖是怎麼來的
