@@ -6,6 +6,8 @@
 
 我的做法是讓**八個角色共用一個本機語言模型**。你只要問一次，主持人 Luna 就會找合適的顧問出主意、挑問題，最後整理出你可以動手試的下一步。
 
+**想先看看長什麼樣子？** 不用安裝，打開[介紹網頁](https://moecouncil.allenlin.workers.dev/)就能看操作截圖，還有一場從頭到尾的真實會議。
+
 [看一場討論](#看一場討論) · [第一次啟動](#第一次啟動) · [怎麼追問](#怎麼追問) · [工具與隱私](#工具與隱私) · [程式架構](#程式架構) · [角色與模型專家](#角色與模型專家) · [硬體實測](#硬體實測) · [已知問題與限制](#已知問題與限制) · [常見問題](#常見問題) · [未來展望](#未來展望)
 
 ## 為什麼選用 MoE？
@@ -34,6 +36,10 @@
 你可以先拿出紙和筆，**試做十張書籤，看看要花多久**。如果每張需要兩分鐘，就可以再問「怎麼讓客人不用等那麼久？」
 
 > 圖中的校慶故事是用來解釋分工的例子。實際發言人和答案會隨問題、模型與對話紀錄改變。多個角色共用同一個模型，也可能一起看漏同一個錯誤。
+
+**那真的問一次會怎樣？** 我把校慶書籤攤的題目拿到測試機上跑，整場花了 2 分 42 秒。Emma 想賣「一句話」，Ada 排好下午的時程，Rhea 接著質疑「30 秒交件」只是理想值。每個人的原話都放在[介紹網頁的會議實錄](https://moecouncil.allenlin.workers.dev/#meeting)，內容一字未改，連小瑕疵也留著。
+
+[![控制頁的實際畫面，左欄是對話線與成員，中間是問題和 Luna 的結論，右欄是每位成員的發言](website/public/img/hero.webp)](https://moecouncil.allenlin.workers.dev/#meeting)
 
 ## 第一次啟動
 
@@ -198,6 +204,7 @@ Ada 產生 QR Code 後，工具結果會附上圖片路徑。預設存放位置�
 | 瀏覽器怎麼接收每次發言 | [control.html](agents_team/control.html) 與 [control_server.py](agents_team/control_server.py) |
 | 各角色能使用哪些工具 | [team.py](agents_team/team.py) 的 `MEMBER_TOOLS` 直接選用 [mcp/logic](mcp/logic/) 的工具，不必另開 MCP 伺服器 |
 | 模型和硬體如何設定 | [config.ps1](scripts/config.ps1)、[start-server.ps1](scripts/start-server.ps1) |
+| 介紹網頁怎麼改、怎麼上架 | [網頁說明](website/README.md) |
 
 ### 角色與模型專家
 
